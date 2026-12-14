@@ -1,0 +1,21 @@
+{
+  "solar_model": {
+    "MAE_kW": 0.5281,
+    "R2": 0.9927
+  },
+  "building_model": {
+    "MAE_kW": 1.2231,
+    "R2": 0.9765
+  },
+  "energy_balance": {
+    "demand_kwh": 34142.09,
+    "solar_used_kwh": 10858.02,
+    "grid_kwh": 23284.07,
+    "solar_share_pct": 31.8,
+    "surplus_kwh": 461.54
+  },
+  "savings": {
+    "money_saved_inr": 86864.13,
+    "co2_avoided_kg": 7709.19
+  }
+}
