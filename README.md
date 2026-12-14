@@ -74,7 +74,7 @@ Each upgrade helps; together they raise the solar share from **31.8% → 43.2%**
 
 ```bash
 # 1. Get the code
-git clone https://github.com/<your-username>/ai-renewable-green-building.git
+git clone https://github.com/<punithakandra>/ai-renewable-green-building.git
 cd ai-renewable-green-building
 
 # 2. Install the libraries
