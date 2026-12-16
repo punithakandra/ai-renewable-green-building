@@ -1,5 +1,7 @@
 # ⚡🏢 AI-Powered Renewable Energy & Green Building
 
+**🔴 Live demo: [Open the dashboard](https://ai-renewable-green-building-wkuj3xyze2v2x25tordned.streamlit.app/)**
+
 An end-to-end Python project that uses **machine learning** to answer one practical question:
 
 > *How much of a building's electricity can solar power cover — and how much more can we save if the building is made "greener"?*
