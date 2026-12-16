@@ -98,6 +98,16 @@ The forecasts and the actual data agree to within 0.2%, so the forecast errors c
 
 ---
 
+## 🖥️ Interactive dashboard
+
+```bash
+python main.py            # creates outputs/hourly_forecasts.csv (needed by the dashboard)
+streamlit run app.py
+```
+
+Move the sliders (plant size, electricity price, CO₂ factor, upgrade savings) and watch the
+solar share, savings and CO₂ change. Live demo: _add your Streamlit link here after deploying_.
+
 ## 🚀 How to run it yourself
 
 ```bash
@@ -173,6 +183,7 @@ You need at least 6 calendar months of data. On real data there is no "best poss
 
 ```
 ai-renewable-green-building/
+├── app.py                  # Streamlit dashboard (streamlit run app.py)
 ├── main.py                 # run everything (python main.py [--data file.csv])
 ├── requirements.txt
 ├── src/

@@ -91,6 +91,17 @@ def main():
     print(scen.to_string(index=False))
     plot_scenarios(scen, OUT)
 
+    # Hourly forecasts (each predicted while its month was unseen). The dashboard (app.py)
+    # reads this file, so it opens instantly and needs no model training.
+    pd.DataFrame(
+        {
+            "solar_actual": df["solar_kw"],
+            "solar_forecast": s_pred,
+            "building_actual": df["building_kw"],
+            "building_forecast": b_pred,
+        },
+        index=df.index,
+    ).rename_axis("time").round(3).to_csv(f"{OUT}/hourly_forecasts.csv")
     solar_table.round(4).to_csv(f"{OUT}/solar_model_scores.csv")
     building_table.round(4).to_csv(f"{OUT}/building_model_scores.csv")
     scen.to_csv(f"{OUT}/upgrade_scenarios.csv", index=False)
