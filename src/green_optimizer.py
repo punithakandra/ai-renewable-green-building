@@ -42,18 +42,31 @@ def savings(bal: dict) -> dict:
     }
 
 
-def upgrade_scenarios(solar_pred_kw, building_pred_kw) -> pd.DataFrame:
-    """Compare solar share for: none, each single upgrade, and all upgrades."""
-    rows = []
-    scenarios = {"Current building": 0.0}
-    scenarios.update({k: v for k, v in UPGRADES.items()})
-    total = 1 - np.prod([1 - v for v in UPGRADES.values()])
-    scenarios["All upgrades"] = total
+def _scenario_cuts(scale: float = 1.0) -> dict:
+    """Energy cut per scenario. `scale` multiplies every assumed saving."""
+    cuts = {k: v * scale for k, v in UPGRADES.items()}
+    cuts["All upgrades"] = 1 - np.prod([1 - v for v in cuts.values()])
+    return {"Current building": 0.0, **cuts}
 
-    base_grid = energy_balance(solar_pred_kw, building_pred_kw)["grid_kwh"]
-    for name, cut in scenarios.items():
-        demand = np.asarray(building_pred_kw) * (1 - cut)
-        bal = energy_balance(solar_pred_kw, demand)
+
+def upgrade_scenarios(solar_pred_kw, building_pred_kw, low_scale=0.5, high_scale=1.5) -> pd.DataFrame:
+    """Compare solar share for: none, each single upgrade, and all upgrades.
+
+    The saving of each upgrade is an ASSUMPTION (see UPGRADES), not something the
+    AI learned: the models were never trained on a building before and after an
+    upgrade. So every scenario is also run with the assumed savings cut to half
+    (`low_scale`) and raised to 1.5 times (`high_scale`), to show how much the
+    answer depends on them.
+    """
+    solar = np.asarray(solar_pred_kw)
+    building = np.asarray(building_pred_kw)
+    base_grid = energy_balance(solar, building)["grid_kwh"]
+    cuts, low, high = _scenario_cuts(), _scenario_cuts(low_scale), _scenario_cuts(high_scale)
+    rows = []
+    for name, cut in cuts.items():
+        bal = energy_balance(solar, building * (1 - cut))
+        share_low = energy_balance(solar, building * (1 - low[name]))["solar_share_pct"]
+        share_high = energy_balance(solar, building * (1 - high[name]))["solar_share_pct"]
         rows.append(
             {
                 "Scenario": name,
@@ -61,6 +74,8 @@ def upgrade_scenarios(solar_pred_kw, building_pred_kw) -> pd.DataFrame:
                 "Demand kWh": round(bal["demand_kwh"]),
                 "Grid kWh": round(bal["grid_kwh"]),
                 "Solar share %": round(bal["solar_share_pct"], 1),
+                "Solar share % (savings x0.5)": round(share_low, 1),
+                "Solar share % (savings x1.5)": round(share_high, 1),
                 "Grid saved vs now kWh": round(base_grid - bal["grid_kwh"]),
             }
         )

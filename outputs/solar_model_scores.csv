@@ -1,0 +1,5 @@
+Model,R2,MAE,R2 spread (+/-)
+Baseline (always the average),-0.0112,9.4357,0.0542
+Baseline (straight line on sunlight),0.996,0.532,0.002
+Random Forest,0.9961,0.5285,0.0023
+Best possible (knows the simulator's formula),0.9966,0.4981,0.0019

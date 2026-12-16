@@ -1,0 +1,6 @@
+Model,R2,MAE,R2 spread (+/-)
+Baseline (always the average),-0.0442,12.6987,0.1439
+Baseline (average for each hour of the week),0.724,5.7645,0.2725
+Baseline (straight line on schedule + temperature),0.8699,4.3272,0.1431
+Gradient Boosting,0.9894,1.2507,0.0083
+Best possible (knows the simulator's formula),0.9903,1.195,0.0076

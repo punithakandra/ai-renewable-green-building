@@ -1,20 +1,34 @@
-"""STEP 2 - AI model that predicts solar energy generation."""
-import numpy as np
+"""STEP 2 - AI model that predicts solar energy generation.
+
+Inputs: hour, temperature, cloud cover and sunlight. Calendar columns such as
+day of year were dropped: sunlight already carries the season, and removing
+them changed no score.
+"""
+from sklearn.compose import ColumnTransformer
+from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error, r2_score
-from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
 
-FEATURES = ["hour", "day_of_year", "temperature_c", "cloud_cover", "irradiance_wm2"]
+FEATURES = ["hour", "temperature_c", "cloud_cover", "irradiance_wm2"]
+TARGET = "solar_kw"
+MODEL = "Random Forest"
+
+# Inputs that carry the same information are scrambled together (see grouped_importance)
+GROUPS = {
+    "Sunlight and clouds": ["irradiance_wm2", "cloud_cover"],
+    "Temperature": ["temperature_c"],
+    "Time of day": ["hour"],
+}
 
 
-def train_solar_model(df):
-    X, y = df[FEATURES], df["solar_kw"]
-    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, shuffle=False)
-    model = RandomForestRegressor(n_estimators=150, max_depth=14, random_state=42, n_jobs=-1)
-    model.fit(X_tr, y_tr)
-    pred = np.clip(model.predict(X_te), 0, None)
-    metrics = {
-        "MAE_kW": mean_absolute_error(y_te, pred),
-        "R2": r2_score(y_te, pred),
+def get_models() -> dict:
+    return {
+        "Baseline (always the average)": DummyRegressor(strategy="mean"),
+        # One input only: a straight line through the amount of sunlight
+        "Baseline (straight line on sunlight)": make_pipeline(
+            ColumnTransformer([("sun", "passthrough", ["irradiance_wm2"])]),
+            LinearRegression(),
+        ),
+        MODEL: RandomForestRegressor(n_estimators=150, max_depth=14, random_state=42, n_jobs=-1),
     }
-    return model, X_te, y_te, pred, metrics

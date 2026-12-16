@@ -1,21 +1,51 @@
 {
+  "data": "simulated",
+  "days": 365,
   "solar_model": {
-    "MAE_kW": 0.5281,
-    "R2": 0.9927
+    "R2": 0.9961,
+    "MAE": 0.5285,
+    "R2 spread (+/-)": 0.0023
+  },
+  "solar_best_possible": {
+    "R2": 0.9966,
+    "MAE": 0.4981,
+    "R2 spread (+/-)": 0.0019
   },
   "building_model": {
-    "MAE_kW": 1.2231,
-    "R2": 0.9765
+    "R2": 0.9894,
+    "MAE": 1.2507,
+    "R2 spread (+/-)": 0.0083
   },
-  "energy_balance": {
-    "demand_kwh": 34142.09,
-    "solar_used_kwh": 10858.02,
-    "grid_kwh": 23284.07,
-    "solar_share_pct": 31.8,
-    "surplus_kwh": 461.54
+  "building_best_possible": {
+    "R2": 0.9903,
+    "MAE": 1.195,
+    "R2 spread (+/-)": 0.0076
   },
-  "savings": {
-    "money_saved_inr": 86864.13,
-    "co2_avoided_kg": 7709.19
+  "building_importance": {
+    "Weekly schedule (hour, weekday, office hours)": 0.8922,
+    "Temperature (air conditioning)": 0.0955,
+    "Sunlight (heat through windows)": 0.0123
+  },
+  "energy_balance_from_ai_forecasts": {
+    "demand_kwh": 211154.61,
+    "solar_used_kwh": 72070.45,
+    "grid_kwh": 139084.16,
+    "solar_share_pct": 34.13,
+    "surplus_kwh": 3675.98
+  },
+  "energy_balance_from_actual_data": {
+    "demand_kwh": 211200.21,
+    "solar_used_kwh": 71971.89,
+    "grid_kwh": 139228.32,
+    "solar_share_pct": 34.08,
+    "surplus_kwh": 3761.32
+  },
+  "savings_from_ai_forecasts": {
+    "money_saved_inr": 576563.63,
+    "co2_avoided_kg": 51170.02
+  },
+  "savings_from_actual_data": {
+    "money_saved_inr": 575775.16,
+    "co2_avoided_kg": 51100.05
   }
 }
