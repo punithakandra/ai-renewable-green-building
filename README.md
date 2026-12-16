@@ -106,7 +106,7 @@ streamlit run app.py
 ```
 
 Move the sliders (plant size, electricity price, CO₂ factor, upgrade savings) and watch the
-solar share, savings and CO₂ change. Live demo: _add your Streamlit link here after deploying_.
+solar share, savings and CO₂ change. Live demo: [Open the dashboard](https://ai-renewable-green-building-wkuj3xyze2v2x25tordned.streamlit.app/).
 
 ## 🚀 How to run it yourself
 
